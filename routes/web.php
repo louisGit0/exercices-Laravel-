@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -63,3 +64,6 @@ Route::get('/contact-v2', [PageController::class, 'contact'])->name('contact.pag
 
 
 Route::resource('/articles', ArticleController::class);
+
+Route::get('/taches', [TaskController::class, 'index'])->name('tasks.index');
+Route::post('/taches', [TaskController::class, 'store'])->name('tasks.store');
